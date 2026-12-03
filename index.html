@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d9488" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <title>Clínica Vitalis — Gestión Integral</title>
+</head>
+<body>
+  <div id="app">
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-wrap">
+          <div class="brand-mark">+</div>
+          <div>
+            <p class="eyebrow">SISTEMA INTEGRAL DE SALUD</p>
+            <h1>Clínica Vitalis</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <!-- Botón de instalación con el ícono de descarga -->
+          <button id="installAppBtn" class="install-btn hidden" title="Instalar aplicación Clínica Vitalis">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2"/>
+            </svg>
+            <span>Instalar App</span>
+          </button>
+
+          <div class="status-panel">
+            <span class="status-dot"></span>
+            <span id="apiStatus">Verificando API...</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Navegación entre los 5 módulos -->
+      <nav class="module-tabs" id="moduleTabs">
+        <button class="tab-btn active" data-module="pacientes">1. Admisión y Pacientes</button>
+        <button class="tab-btn" data-module="citas">2. Citas y Agendas</button>
+        <button class="tab-btn" data-module="historias">3. Historias Clínicas</button>
+        <button class="tab-btn" data-module="facturacion">4. Caja y Seguros</button>
+        <button class="tab-btn" data-module="inventario">5. Logística e Inventario</button>
+      </nav>
+
+      <main class="main-layout">
+        <section id="statsGrid" class="stats-grid"></section>
+
+        <div class="toolbar">
+          <label class="search-box">
+            <span>Buscar</span>
+            <input id="searchInput" type="search" placeholder="Filtrar registros del módulo actual..." />
+          </label>
+          <button id="resetFilters" class="secondary-btn">Limpiar</button>
+        </div>
+
+        <div class="content-grid">
+          <aside class="panel form-panel">
+            <div class="panel-heading">
+              <h2 id="formTitle">Nuevo Registro</h2>
+            </div>
+            <form id="dynamicForm">
+              <div id="formFieldsContainer" class="fields-stack"></div>
+              <div class="form-buttons">
+                <button type="submit" class="primary-btn">Guardar en Supabase</button>
+                <button type="button" id="cancelEdit" class="secondary-btn hidden">Cancelar</button>
+              </div>
+            </form>
+          </aside>
+
+          <section class="panel list-panel">
+            <div class="panel-heading">
+              <h2 id="tableTitle">Registros del Módulo</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead id="tableHead"></thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Detalle del Registro</h3>
+      <div id="modalBody" class="modal-details"></div>
+      <button id="closeModal" class="primary-btn">Cerrar</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
