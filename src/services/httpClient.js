@@ -1,4 +1,4 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://vitalis-backend.onrender.com/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://vitalis-backend-x6e6.onrender.com';
 
 export async function httpRequest(endpoint, options = {}) {
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {
